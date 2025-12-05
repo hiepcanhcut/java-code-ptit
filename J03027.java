@@ -1,0 +1,28 @@
+import java.util.*;
+
+public class J03027 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.next();
+        
+        StringBuilder stack = new StringBuilder();
+        
+        for(int i = 0; i < s.length(); i++){
+            char c = s.charAt(i);
+
+            if(stack.length() > 0 && stack.charAt(stack.length() - 1) == c){
+                stack.deleteCharAt(stack.length() - 1);
+            }
+            else{
+                stack.append(c);
+            }
+        }
+        
+        if(stack.length() == 0){
+            System.out.println("Empty String");
+        }
+        else{
+            System.out.println(stack.toString());
+        }
+    }
+}
